@@ -1,0 +1,9 @@
+// RTA service worker: hashed game files are cached forever (cache-first); the page itself is network-first so updates arrive on the next visit.
+const CACHE='rta-files',FILES=["a-vendor.d069f5b153.js", "a-data.edcdf31118.js", "a-game.e0fc5c0013.js", "a-rohit.00140cb293.bin", "a-brick.b583da47f3.jpg", "a-bump.f3aac131da.jpg", "a-grass.1423aa963d.jpg", "a-woman.8c6405e8c9.bin", "a-concept.ae9f67f5a6.bin", "a-conceptlo.bd3a56bc12.bin"],SHELL=['./','index.html','manifest.webmanifest','icon-192.png'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{try{if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();if(q.quota&&q.usage&&q.quota-q.usage<80e6)return}
+ const c=await caches.open(CACHE);for(const u of SHELL){try{await c.add(new Request(u,{cache:'reload'}))}catch(err){}}for(const u of FILES){try{if(!(await c.match(u)))await c.add(new Request(u,{cache:'reload'}))}catch(err){}}}catch(err){}})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{try{const c=await caches.open(CACHE);for(const r of await c.keys()){const p=new URL(r.url).pathname.replace(/^\//,'');if(p.startsWith('a-')&&!FILES.includes(p))await c.delete(r)}}catch(err){}
+ for(const k of await caches.keys())if(k!==CACHE&&k.startsWith('rta-'))await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+ if(u.pathname.includes('/a-')){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(n=>{if(n.ok){const c=n.clone();caches.open(CACHE).then(x=>x.put(r,c)).catch(()=>{})}return n})));return}
+ if(u.pathname.endsWith('/')||u.pathname.endsWith('/index.html')){e.respondWith(fetch(r).then(n=>{if(n.ok){const c=n.clone();caches.open(CACHE).then(x=>x.put(r,c)).catch(()=>{})}return n}).catch(()=>caches.match(r).then(h=>h||caches.match(u.pathname.replace(/[^/]*$/,'index.html')))))}});

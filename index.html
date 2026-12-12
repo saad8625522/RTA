@@ -1,0 +1,313 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b0c12"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"></head><body>
+<title>Rohit Theft Auto</title>
+<!--
+THIRD-PARTY NOTICES - RTA: Rohit Theft Auto
+
+1. Three.js and bundled examples/addons - MIT
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+2. Sketchbook (github.com/swift502/Sketchbook) - MIT - spring-damper steering, adapted
+MIT License
+
+Copyright (c) 2020 swift502
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+3. ThreeJS-Game-Template (github.com/iwolski99/ThreeJS-Game-Template) - camera wall behaviour, adapted.
+The project states "MIT" in its README and ships no LICENSE file or copyright line.
+MIT terms: Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+4. "Car Concept" 3D model, Khronos glTF Sample Assets - CC BY 4.0
+(c) 2024 Darmstadt Graphics Group GmbH; model and textures by Eric Chadwick.
+https://creativecommons.org/licenses/by/4.0/legalcode
+Changes: logos and licence plates removed, materials replaced, meshes simplified.
+
+5. NOT CONFIRMED for public or commercial release - check or replace first:
+ - Character models: Ready Player Me and Michelle sample files from the Three.js examples.
+ - Walk and run motion: Mixamo, via the Three.js Soldier sample.
+ - Brick textures: Three.js examples.
+6. Grass texture: opengameart.org, CC BY 3.0 (add the author's name before public release).
+-->
+<style>
+:root{color-scheme:dark;--ink:#f6f1e4;--dim:#b9b4a6;--panel:rgba(14,16,24,.86);--gold:#ffbe2e;--pink:#ff3d7f;--ok:#4ee08a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0e1018;color:var(--ink);font:14px system-ui,sans-serif;touch-action:none}
+#app{position:relative;width:100%;height:100%;overflow:hidden}
+#gl{width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:700 14px system-ui,sans-serif;color:var(--ink);background:#272b3b;border:1px solid #4a4f66;border-radius:8px;padding:11px 16px;cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold);color:#1a1204}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:16px;overflow:auto;text-align:center;background:var(--panel);z-index:5;touch-action:pan-y}
+#menu{background:linear-gradient(90deg,rgba(8,9,14,.9),rgba(8,9,14,.55) 55%,rgba(8,9,14,.12));align-items:flex-start;text-align:left;padding-left:max(24px,6vw)}
+#menu .stack{width:min(280px,100%)}
+#loading{color:var(--gold);min-height:20px}
+.credit{font-size:10px;opacity:.65}
+h1{font:italic 900 clamp(56px,13vw,112px)/.9 Impact,'Arial Narrow',sans-serif;color:var(--gold);text-shadow:4px 4px 0 var(--pink),8px 8px 0 #1a1030}
+h2{font:italic 900 34px Impact,'Arial Narrow',sans-serif;color:var(--gold);letter-spacing:.02em}
+.sub{font:900 20px Impact,'Arial Narrow',sans-serif;letter-spacing:.32em;margin-bottom:8px}
+p{max-width:46ch;line-height:1.5;color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.stack{display:flex;flex-direction:column;gap:8px;width:min(300px,100%)}
+#hud{position:absolute;inset:0;pointer-events:none}
+#mini{position:absolute;left:10px;top:10px;width:clamp(96px,24vmin,150px);aspect-ratio:1;border-radius:50%;border:3px solid #0b0c12}
+#stats{position:absolute;right:10px;top:10px;text-align:right;text-shadow:0 2px 3px #000;font-variant-numeric:tabular-nums}
+#money{font:900 24px Impact,sans-serif;color:var(--ok)}
+#stars{font-size:19px;color:var(--gold);letter-spacing:2px;height:24px}
+#stars.hide{opacity:.45}
+.bar{width:130px;height:9px;background:#000a;border-radius:5px;margin:3px 0 0 auto;overflow:hidden}
+.bar i{display:block;height:100%;background:#e5484d}
+#pauseBtn{position:absolute;left:50%;top:8px;transform:translateX(-50%);pointer-events:auto;padding:6px 14px;background:#000a}
+#mission{position:absolute;left:10px;top:calc(clamp(96px,24vmin,150px) + 20px);max-width:min(270px,60vw);background:#000a;padding:8px 10px;border-radius:6px;line-height:1.4}
+#mission b{color:var(--gold);display:block}
+#toast{position:absolute;left:50%;top:19%;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:6px;width:max-content;max-width:80%;text-align:center}
+#speedo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);text-align:center;text-shadow:0 2px 3px #000;font-variant-numeric:tabular-nums}
+#speedo b{font:italic 900 34px Impact,sans-serif;display:block}
+#prompt{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);pointer-events:auto;white-space:nowrap}
+#flash{position:absolute;inset:0;background:#d00;opacity:0;pointer-events:none}
+#stick{position:absolute;left:18px;bottom:22px;width:124px;height:124px;border-radius:50%;background:#fff2;border:2px solid #fff5;pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffb}
+.pad{position:absolute;right:12px;bottom:16px;display:grid;grid-template-columns:repeat(2,68px);gap:9px;pointer-events:auto}
+.pad button{height:62px;border-radius:50%;background:#10121ccc;border:2px solid #fff6;font-size:11px;padding:0;touch-action:none}
+.pad button.on,.pad button.held{background:var(--gold);color:#1a1204}
+#cine{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:4}
+#cine>div{background:#000;padding:16px;text-align:center;min-height:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#cineText{max-width:52ch;line-height:1.5}
+#bigmap{width:min(92vw,76vh);aspect-ratio:875/575;flex:none;border:2px solid #4a4f66;border-radius:8px}
+label{display:flex;gap:8px;align-items:center;justify-content:space-between}
+select{background:#272b3b;color:var(--ink);padding:8px;border-radius:6px;border:1px solid #4a4f66}
+
+#loader{background:radial-gradient(120% 90% at 70% 10%,#3a2248,#151326 45%,#07080e);z-index:7}
+.load{width:min(420px,86vw);margin-top:10px}
+.track{height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .25s}
+.row2{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--gold);font-variant-numeric:tabular-nums}
+#tip{text-align:center;font-size:12px}
+#menu .stack button:not(.main){background:#ffffff14;border-color:#ffffff30}
+#menu .stack button{text-align:left;letter-spacing:.04em;padding:12px 18px}
+#menu .stack.wide{width:min(460px,100%)}
+.stack>*{flex:none}
+label.slide{flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px;touch-action:pan-x}
+.dash{display:flex;align-items:baseline;justify-content:center;gap:10px}
+.dash em{font:900 20px Impact,sans-serif;color:var(--gold);min-width:1.2em}
+.revs{width:150px;height:5px;margin:2px auto 3px;background:#000a;border-radius:3px;overflow:hidden}
+.revs i{display:block;height:100%;background:linear-gradient(90deg,#4ee08a 55%,#ffbe2e 78%,#ff3d4f)}
+#speedo{white-space:nowrap}
+#rotate{display:none;position:absolute;inset:0;z-index:8;background:#07080ef2;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rotate b{display:block;font:italic 900 28px Impact,'Arial Narrow',sans-serif;color:var(--gold);margin-bottom:8px}
+#rotate p{margin:0 auto 16px}
+@media (pointer:coarse) and (orientation:portrait){#rotate:not(.off){display:flex}}
+@media (max-height:430px){#menu h1{font-size:54px}#menu .sub{font-size:15px;margin-bottom:2px}#menu{gap:6px;padding-block:8px}#menu .stack button{padding:8px 16px}.pad{grid-template-columns:repeat(3,60px)}.pad button{height:56px}#toast{top:24%}}
+.gfxbtn{display:flex!important;justify-content:space-between;align-items:center;gap:10px;background:#ffffff1c!important;border:2px solid #ffc83a!important;color:#fff;font-weight:800}
+.gfxbtn b,.gfxnow{color:#ffc83a;letter-spacing:.06em}
+.gfxbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;padding:8px 0}
+.gfxbox>b{letter-spacing:.06em}
+.gfxseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.gfxseg button{padding:10px 4px!important;text-align:center!important;font-size:14px;border:2px solid #ffffff30;background:#ffffff12;border-radius:8px;color:#fff;position:relative}
+.gfxseg button.on{background:#ffc83a!important;color:#14141c!important;border-color:#fff!important;font-weight:900}
+.gfxseg button.on::after{content:"\2713 ";position:absolute;right:5px;top:2px;font-size:11px}
+.gfxstate{font-size:16px}.gfxdesc,.small{font-size:13px;opacity:.85;line-height:1.35}
+#fatal{z-index:30;background:#0b0c12}#fatal h2{color:#ffc83a}#fatal p{max-width:520px}#fatal pre{max-width:560px;white-space:pre-wrap;word-break:break-word;font-size:11px;opacity:.6;text-align:left;user-select:text}
+#wbar{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;align-items:center;pointer-events:auto;z-index:2}
+#wbar button{position:relative;width:48px;height:48px;border-radius:10px;background:#000a;border:2px solid #ffffff44;padding:0;display:grid;place-items:center}
+#wbar button.on{border-color:#ffc83a;background:#3a2c0acc;box-shadow:0 0 10px #ffc83a88}
+#wbar button i{position:absolute;left:3px;top:0;font-size:10px;font-style:normal;opacity:.7}
+#wbar button b{position:absolute;right:3px;bottom:1px;font-size:12px;color:#ffc83a}
+#ammo{background:#000a;border-radius:8px;padding:4px 8px;font-weight:800;font-size:15px;min-width:64px;text-align:center}
+.shoprow{display:flex;align-items:center;gap:10px;background:#ffffff14;border-radius:10px;padding:6px 10px;width:min(480px,100%);text-align:left}
+.shoprow .ic{width:38px;height:38px;display:grid;place-items:center}.shoprow .nm{flex:1;font-weight:700}.shoprow small{display:block;opacity:.7;font-weight:400;font-size:12px}
+.shoprow button{background:#ffc83a;color:#14141c;font-weight:800;border-radius:8px;padding:8px 12px;border:0;min-width:84px}
+#shopList{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%}
+@media (max-height:430px){.pad{grid-template-columns:repeat(3,56px)}#wbar button{width:42px;height:42px}}
+
+.dakText{max-width:min(520px,92vw);font-size:17px;line-height:1.4;background:#ffffff14;border-radius:12px;padding:12px 16px;margin:6px 0}
+#dakList{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%}
+#dakList button{background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:10px 14px;min-width:min(340px,86vw);font-weight:700}
+#miniBtns{position:absolute;left:calc(clamp(96px,24vmin,150px) + 18px);top:10px;display:flex;flex-direction:column;gap:5px;pointer-events:auto}
+#miniBtns button{min-width:38px;padding:5px 8px;background:#000a;font-weight:900}
+#navInfo{position:absolute;right:10px;top:108px;max-width:min(240px,48vw);pointer-events:auto;background:#000b;border:2px solid var(--gold);font-size:12px;padding:6px 9px;text-align:left}
+#map{position:absolute;inset:0;z-index:7;background:#0e1018;touch-action:none}
+#mapView{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.mapTop{position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(#000c,#0000);pointer-events:none}
+.mapTop b{font:italic 900 22px Impact,sans-serif;color:var(--gold)}.mapTop span{flex:1;font-size:12px;opacity:.85}.mapTop button{pointer-events:auto}
+.mapTools{position:absolute;right:max(10px,env(safe-area-inset-right));top:56px;display:flex;flex-direction:column;gap:6px}
+.mapTools button{min-width:44px;min-height:44px;background:#000b;font-weight:900;font-size:18px}.mapTools #mzLeg{font-size:12px}
+#mapScale{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:12px;height:6px;border:2px solid #fff;border-top:0;color:#fff;font-size:11px;text-shadow:0 1px 2px #000}
+#mapScale::after{content:attr(data-t);position:absolute;top:-18px;left:0}
+#mapLegend{position:absolute;left:max(10px,env(safe-area-inset-left));top:50px;bottom:10px;width:min(300px,78vw);overflow:auto;background:#0b0d16f2;border:2px solid #4a4f66;border-radius:10px;padding:10px;text-align:left}
+.lgHead{display:flex;justify-content:space-between;align-items:center}.lgHead b{font:italic 900 18px Impact,sans-serif;color:var(--gold)}
+#mapLegend p{font-size:11px;margin:4px 0 8px}
+.lg{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 4px;padding:4px 8px;background:#1a1e2c;text-align:left}.lg.on{border-color:var(--gold);background:#2a2a14}.lg span{flex:1}.lg em{opacity:.6;font-style:normal;font-size:12px}
+.lgx{display:flex;align-items:center;gap:10px;padding:5px 8px;font-size:13px}.lgx i{display:block;width:26px;height:16px;flex:none}
+#mapCard{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 150px));background:#0b0d16f2;border:2px solid var(--gold);border-radius:10px;padding:10px;text-align:left}
+.mcTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mcTop b{font-size:16px}.mcTop span{font-size:11px;padding:2px 8px;border-radius:10px;color:#fff}
+#mcInfo{font-size:12px;opacity:.85;margin:4px 0 8px}
+@media (max-width:560px){#pauseBtn{left:calc(clamp(96px,24vmin,150px) + 86px);transform:none;top:10px;padding:6px 10px}#navInfo{top:84px}}
+</style>
+<div id="app">
+<canvas id="gl"></canvas><div id="flash"></div>
+<div id="hud" hidden>
+ <canvas id="mini" width="200" height="200"></canvas>
+ <div id="miniBtns"><button id="mzIn" aria-label="Zoom map in">+</button><button id="mzOut" aria-label="Zoom map out">&minus;</button><button id="mapBtn">MAP</button></div><button id="navInfo" hidden></button>
+ <div id="stats"><div id="money"></div><div id="clock"></div><div class="bar"><i id="hp"></i></div><div id="stars"></div></div>
+ <button id="pauseBtn">Pause</button>
+ <div id="mission"></div><div id="toast" hidden></div>
+ <div id="speedo" hidden><div class="dash"><em id="gear">1</em><b id="kmh">0</b></div><div class="revs"><i id="rpm"></i></div><span id="vname"></span></div>
+ <button id="prompt" class="main" hidden></button>
+ <div id="stick"><div id="knob"></div></div>
+ <div class="pad" id="padFoot"><button data-k="run">RUN</button><button data-k="punch">PUNCH</button><button data-k="enter">ENTER CAR</button><button data-k="jump">JUMP</button><button data-k="reload" style="visibility:hidden">RELOAD</button></div>
+ <div id="wbar" hidden></div>
+ <div class="pad" id="padCar" hidden><button data-k="horn">HORN</button><button data-k="enter">EXIT CAR</button><button data-k="hand">HAND BRAKE</button><button data-k="cam">CAMERA</button><button data-k="brake">BRAKE</button><button data-k="gas">GAS</button></div>
+</div>
+<div id="cine" hidden><div><h2 id="cineTitle"></h2></div><div><p id="cineText"></p><button class="main" id="cineBtn">Next</button></div></div>
+<div id="loader" class="screen">
+ <h1>RTA</h1><div class="sub">ROHIT THEFT AUTO</div>
+ <div class="load"><div class="track"><i id="loadbar"></i></div><div class="row2"><span id="loading" role="status">Loading</span><span id="loadpct">0%</span></div></div>
+ <p id="tip"></p>
+</div>
+<div id="menu" class="screen" hidden>
+ <h1>RTA</h1><div class="sub">ROHIT THEFT AUTO</div>
+ <div class="stack" id="mMain"><button class="main" id="bCont" hidden>Continue</button><button class="main" id="bNew">New game</button><button class="gfxbtn" id="bGfx"><span>GRAPHICS SETTINGS</span><b class="gfxnow">HIGH</b></button><button id="bSettings">Settings</button><button id="bHelp">Controls and credits</button></div>
+ <div class="stack wide" id="mGfx" hidden><h3>Graphics settings</h3><p class="gfxstate">Currently selected: <b class="gfxnow">High</b></p><div class="gfxseg"></div><p class="gfxdesc"></p><p class="small">Saved on this phone. You can change it at any time from the main menu or the Pause screen. If the game runs slowly it lowers this by itself and tells you.</p><button class="back main">Back</button></div>
+ <div class="stack" id="mSettings" hidden>
+  <div class="gfxbox"><b>Graphics</b><span class="gfxnow"></span><div class="gfxseg"></div></div>
+  <label>Weather<select data-opt="weather" id="mw"><option value="auto">Changing</option><option value="clear">Clear</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="storm">Storm</option></select></label>
+  <label>Sound<select data-opt="sound" id="ms"><option value="1">On</option><option value="0">Off</option></select></label>
+  <label class="slide">Camera sensitivity <b class="sensv"></b><input type="range" data-opt="sens" id="mc" min="0.3" max="2.5" step="0.1"></label>
+  <button id="bFull">Full screen (phone)</button><button class="back main">Back</button>
+ </div>
+ <div class="stack wide" id="mHelp" hidden>
+  <p>Phone: the left stick moves and steers, drag anywhere else to turn the camera. Play in landscape.<br>Football: stand next to the ball and tap the yellow prompt or Punch to kick; walk up to Daksh to talk. Keyboard: WASD, Shift run, Space jump or hand brake, F car, J punch, E use, C camera, Esc pause.</p>
+  <p class="credit">Built with Three.js (MIT). Car model: "Car Concept" from the Khronos glTF Sample Assets, &copy; 2024 Darmstadt Graphics Group GmbH (Eric Chadwick), CC BY 4.0, logos and plates removed, simplified. Steering spring ported from Sketchbook, MIT, &copy; 2020 swift502. Camera wall behaviour after ThreeJS-Game-Template (MIT) by iwolski99. Characters: Ready Player Me and Michelle sample models. Walk and run motion: Mixamo. Grass: opengameart.org (CC BY 3.0).</p>
+  <button class="back main">Back</button>
+ </div>
+</div>
+<div id="pause" class="screen" hidden>
+ <h2>Paused</h2><canvas id="bigmap" width="875" height="575"></canvas>
+ <div class="stack">
+  <button class="main" id="bResume">Resume</button><button id="mapBtn2">Full map &amp; navigation</button><button id="bSave">Save game</button>
+  <div class="gfxbox"><b>GRAPHICS SETTINGS</b><span class="gfxnow"></span><div class="gfxseg"></div></div>
+  
+  <label>Weather<select data-opt="weather" id="pw"><option value="auto">Changing</option><option value="clear">Clear</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="storm">Storm</option></select></label>
+  <label>Sound<select data-opt="sound" id="ps"><option value="1">On</option><option value="0">Off</option></select></label>
+  <label class="slide">Camera sensitivity <b class="sensv"></b><input type="range" data-opt="sens" id="pc" min="0.3" max="2.5" step="0.1"></label>
+  <button id="bOutfit">Change Rohit's outfit</button><button id="bSkip">Skip 4 hours</button><button id="bAbort" hidden>Quit current mission</button><button id="bMenu">Main menu</button>
+ </div>
+</div>
+<div id="map" hidden>
+ <canvas id="mapView"></canvas>
+ <div class="mapTop"><b>CITY MAP</b><span>Tap a pin &middot; drag to move &middot; pinch or +/&minus; to zoom</span><button id="mapClose" class="main">Close</button></div>
+ <div class="mapTools"><button id="mzIn2" aria-label="Zoom in">+</button><button id="mzOut2" aria-label="Zoom out">&minus;</button><button id="mzMe" aria-label="Centre on Rohit">&#9678;</button><button id="mzLeg">Legend</button></div>
+ <div id="mapScale" data-t=""></div>
+ <div id="mapLegend" hidden><div class="lgHead"><b>MAP LEGEND</b><button id="lgClose">Close</button></div><p id="mapFilterNote">Showing all pins &middot; tap a row to show only that kind</p><div id="mapLegendList"></div></div>
+ <div id="mapCard" hidden><div class="mcTop"><b id="mcName"></b><span id="mcType"></span></div><div id="mcInfo"></div><div class="row"><button id="mcGo" class="main">Set destination</button></div></div>
+</div>
+<div id="dak" class="screen" hidden><h2>DAKSH</h2><p class="small">Striker · No. 7 · RTA Stadium</p><p id="dakText" class="dakText" role="status"></p><div id="dakList"></div><button class="main" id="dakClose">Goodbye</button></div>
+<div id="shop" class="screen" hidden><h2>PAPPU ARMOURY</h2><p class="small">Fictional game props. Your money: <b id="shopMoney"></b></p><div id="shopList"></div><p id="shopMsg" class="small" role="status">&nbsp;</p><button class="main" id="shopClose">Close shop</button></div>
+<div id="end" class="screen" hidden><h2 id="endTitle"></h2><p id="endText"></p><button class="main" id="endBtn">Continue</button></div>
+<div id="rotate"><div><b>Turn your phone sideways</b><p>RTA is made for landscape.</p><button id="rotateOk">Play upright anyway</button></div></div>
+</div>
+<div id="fatal" class="screen" hidden><h2 id="fatalT"></h2><p id="fatalM"></p><pre id="fatalI"></pre><div class="stack"><button class="main" id="fReload">Retry loading</button><button id="fSafe">Start in low-power mode</button><button id="fGo" hidden>Keep waiting</button></div></div>
+<noscript><p style="position:fixed;inset:0;z-index:99;background:#111;color:#fff;padding:24px;font:16px sans-serif">RTA needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+<script>
+(function(){var shown=false,t0=Date.now();window.RTA_LAST=t0;
+function E(i){return document.getElementById(i)}
+window.rtaFatal=function(t,m,wait,extra){if(shown&&!wait)return;shown=true;try{E('fatalT').textContent=t;E('fatalM').textContent=m;var g=window.RTA_GL||{};E('fatalI').textContent=['Browser: '+navigator.userAgent,'Screen: '+innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1),'Graphics: '+(g.ver||'?')+(g.err?' / '+g.err:'')+(g.name?' / '+g.name:''),extra||''].join('\n');E('fGo').hidden=!wait;E('fatal').hidden=false;E('fatal').setAttribute('data-wait',wait?'1':'')}catch(e){}};
+window.rtaHideWait=function(){var f=E('fatal');if(f&&f.getAttribute('data-wait')){f.hidden=true;shown=false}};
+E('fReload').onclick=function(){location.reload()};
+E('fSafe').onclick=function(){try{localStorage.setItem('rta-safe','1');localStorage.setItem('rta-boot','0')}catch(e){}location.reload()};
+E('fGo').onclick=function(){E('fatal').hidden=true;shown=false;window.RTA_LAST=Date.now()};
+function early(e){if(window.RTA_READY)return;var m=(e&&(e.message||(e.reason&&e.reason.message)))||'unknown error';window.RTA_ERR=m;window.rtaFatal('This phone or browser cannot start the game','Something stopped the game while it was loading ('+m+'). Updating Chrome, closing other tabs or the low-power mode below usually fixes this.')}
+addEventListener('error',early);addEventListener('unhandledrejection',early);
+setInterval(function(){if(!window.RTA_READY&&!shown&&Date.now()-window.RTA_LAST>25000)window.rtaFatal('Still loading','This is taking longer than usual. Older phones can need a minute. You can keep waiting, or restart in low-power mode.',true)},2000)})();
+</script>
+<script>self.createImageBitmap=undefined;window.RTA_MANIFEST={"files": [{"k": "vendor", "u": "a-vendor.d069f5b153.js", "s": 842583, "c": 1, "t": "js"}, {"k": "data", "u": "a-data.edcdf31118.js", "s": 154837, "c": 1, "t": "js"}, {"k": "game", "u": "a-game.e0fc5c0013.js", "s": 234258, "c": 1, "t": "js"}, {"k": "rohit", "u": "a-rohit.00140cb293.bin", "s": 1105347, "c": 1, "t": "bin"}, {"k": "brick", "u": "a-brick.b583da47f3.jpg", "s": 231507, "c": 1, "t": "img"}, {"k": "bump", "u": "a-bump.f3aac131da.jpg", "s": 53034, "c": 1, "t": "img"}, {"k": "grass", "u": "a-grass.1423aa963d.jpg", "s": 413562, "c": 1, "t": "img"}, {"k": "woman", "u": "a-woman.8c6405e8c9.bin", "s": 1592610, "c": 0, "t": "bin"}, {"k": "concept", "u": "a-concept.ae9f67f5a6.bin", "s": 1428651, "c": 0, "t": "bin"}, {"k": "conceptlo", "u": "a-conceptlo.bd3a56bc12.bin", "s": 466744, "c": 0, "t": "bin"}]};</script>
+<script>// RTA loader page: downloads the essential files with a real byte-based progress bar, then starts the game.
+(function(){
+var M=window.RTA_MANIFEST,E=function(i){return document.getElementById(i)};
+var crit=M.files.filter(function(f){return f.c}),late=M.files.filter(function(f){return!f.c}),total=0,got={},BASE=55;
+crit.forEach(function(f){total+=f.s;got[f.k]=0});window.RTA_BASE=BASE;window.RTA_URLS={};M.files.forEach(function(f){window.RTA_URLS[f.k]=f.u});window.RTA_FILES={};
+var t0=Date.now();
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function ui(){var n=0;for(var k in got)n+=got[k];var p=Math.min(1,n/total)*BASE;E('loadbar').style.width=p+'%';E('loadpct').textContent=Math.round(p)+'%';E('loading').textContent='Downloading game '+(n/1e6).toFixed(1)+' of '+(total/1e6).toFixed(1)+' MB';window.RTA_LAST=Date.now()}
+// one file, streamed so that progress is real; a stalled transfer (no bytes for 15 s) is aborted and retried
+function get(f,attempt,quiet){return new Promise(function(res,rej){var ctl=new AbortController(),stall=0,done=false;
+  function arm(){clearTimeout(stall);stall=setTimeout(function(){if(!done)ctl.abort()},15000)}
+  arm();
+  fetch(f.u,{signal:ctl.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' for '+f.u);
+   if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){if(!quiet){got[f.k]=f.s;ui()}return b});
+   var rd=r.body.getReader(),chunks=[],n=0;
+   return(function pump(){return rd.read().then(function(x){if(x.done){var out=new Uint8Array(n),o=0;chunks.forEach(function(c){out.set(c,o);o+=c.length});return out.buffer}chunks.push(x.value);n+=x.value.length;if(!quiet){got[f.k]=Math.min(f.s,n);ui()}arm();return pump()})})()
+  }).then(function(b){done=true;clearTimeout(stall);res(b)},function(e){done=true;clearTimeout(stall);rej(e)})
+ }).catch(function(e){if(attempt<3){return wait(700*(attempt+1)).then(function(){if(!quiet){got[f.k]=0;ui()}return get(f,attempt+1,quiet)})}throw e})}
+// used later by the game for the optional models (women, supercar)
+window.rtaFetchAsset=function(k){var f=M.files.filter(function(x){return x.k===k})[0];return get(f,0,true)};
+function fail(e){var off=navigator.onLine===false;window.RTA_READY=false;
+ window.rtaFatal(off?'No internet connection':'The game could not be downloaded',(off?'Your phone is offline. ':'')+'Check your connection and tap Retry loading. Files already downloaded are kept, so a retry is quick.',false,'Detail: '+(e&&e.message||e))}
+function inject(txt){var s=document.createElement('script');s.textContent=txt;document.head.appendChild(s);document.head.removeChild(s)}
+function start(){ui();
+ var hard=setTimeout(function(){if(!window.RTA_GOT)fail(new Error('Download took longer than 2 minutes'))},120000);
+ Promise.all(crit.map(function(f){return get(f,0,false).then(function(b){return[f,b]})})).then(function(all){clearTimeout(hard);window.RTA_GOT=true;
+  var by={};all.forEach(function(x){by[x[0].k]=x[1];if(x[0].t!=='js')window.RTA_FILES[x[0].k]=x[1]});
+  E('loading').textContent='Starting the game';window.RTA_LAST=Date.now();
+  var dec=new TextDecoder();return wait(30).then(function(){['vendor','data','game'].forEach(function(k){inject(dec.decode(by[k]))})})
+ }).then(function(){setTimeout(function(){window.rtaCacheAll&&window.rtaCacheAll()},0)}).catch(function(e){clearTimeout(hard);console.error(e);fail(e)})}
+// keep the files for next time (service worker caches them; the site also sends long cache headers)
+window.rtaCacheAll=function(){if(!('serviceWorker'in navigator))return;var poll=setInterval(function(){if(window.RTA_READY){clearInterval(poll);try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}},1500)};
+start();
+})();
+</script>
+</body></html>
